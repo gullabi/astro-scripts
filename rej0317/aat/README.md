@@ -68,7 +68,8 @@ would not see it. The 0° exposures of 1996 have no partner at 90°, so the tran
 it free gives the same ratio (1.25 ± 0.06). Without any sky subtraction the ratio falls to 1.08–1.12, so it depends on the sky being right.
 
 **Flux.** Counts are corrected for atmospheric extinction and divided by the response from the standard star. Light lost at the slit is
-**not** corrected, and it dominates: see the slopes per run in `slopes.tsv`. Do not use these fluxes for the slope of the star.
+**not** corrected, and it dominates: see the slopes per run in `slopes.tsv`. Do not use these fluxes for the slope of the star. Our 1994
+slope (−4.3 to −4.5) also differs from the published one (−3.05); we do not know which steps cause this.
 
 ## Files in `data/1994` and `data/1996`
 

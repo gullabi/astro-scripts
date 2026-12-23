@@ -1,5 +1,6 @@
 data set	version	slope 4300-6700 A
 Gaia XP (no slit, mean of many visits)	data release 3	-3.53
+CTIO 1994 (Ferrario et al. 1997, Fig. 1)	as published (to 5980 Å)	-3.71
 FORS2 2024	no slit correction	-3.84
 FORS2 2024	seeing loss corrected	-4.02
 FORS2 2024	and refraction	-2.84
@@ -8,5 +9,6 @@ Mount Stromlo 2000–01 (Vennes et al. 2003, Fig. 9)	opposite phase	-4.47
 AAT 1996	published	-4.56
 AAT 1996	raw, aperture A	-4.65
 AAT 1996	raw, aperture B	-2.97
+AAT 1994	published	-3.05
 AAT 1994	raw, aperture A	-4.53
 AAT 1994	raw, aperture B	-4.33

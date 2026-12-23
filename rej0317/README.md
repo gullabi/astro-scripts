@@ -6,8 +6,8 @@ about 20 %.
 
 Its optical data sets disagree in two ways:
 
-1. **Flux slope.** Every spectrum taken through a slit has a different slope, and most are impossible for a hot star. Only the
-   Gaia spectrum, taken without a slit, has the slope of a hot star.
+1. **Flux slope.** The spectra taken through a slit have very different slopes, and most are impossible for a hot star. The
+   Gaia spectrum, taken without a slit, has the slope of a hot star. One slit spectrum, from CTIO in 1994, agrees with it.
 2. **Polarization level.** Four epochs of circular polarization V/I show the same features at different levels. FORS2 (2024)
    agrees with Mount Stromlo (2000–01) in the blue; the Anglo-Australian Telescope (AAT, 1994 and 1996) agrees with Mount Stromlo
    in the red; FORS2 is higher than the AAT everywhere.
@@ -22,7 +22,7 @@ angle**, in both years. This lowers V/I by the same factor at all wavelengths, a
 | [`aat/`](aat/) | AAT 1994 October 10 and 1996 October 16 | download of the raw frames, reduction, wave-plate test |
 | [`fors2/`](fors2/) | VLT/FORS2 2024 October 31 | download, reduction with the ESO pipeline, clean-sky extraction, flux calibration, check with LP 790-29 |
 | [`gaia/`](gaia/) | Gaia DR3 | download of the calibrated spectra |
-| [`published/`](published/) | Mount Stromlo 2000–01, and the published AAT and LP 790-29 results | values read from the figures of the papers |
+| [`published/`](published/) | Mount Stromlo 2000–01, CTIO 1994, and the published AAT and LP 790-29 results | values read from the figures of the papers |
 | [`comparison/`](comparison/) | all of the above | the comparisons and the figures of this page |
 
 Each folder has a README that says where the data come from, how to run the scripts, which corrections are made and what is
@@ -38,6 +38,7 @@ cd comparison && python slopes.py && python epochs.py && python aat_plate.py
 
 | data | date | set-up | what matters here |
 |---|---|---|---|
+| CTIO 4 m, spectrum without polarization | 1994 January 26 | 4240–6000 Å, 23 min | digitised from Ferrario et al. (1997) |
 | AAT, RGO spectrograph | 1994 October 10 | 270R grating, exposures of 300 s | each exposure covers 41 % of a rotation; Ferrario et al. (1997) |
 | AAT, RGO spectrograph | 1996 October 16 | 250B grating, 3350–7080 Å, one exposure per minute, ~2″ slit | airmass 1.71–2.0; Jordan & Burleigh (1999), Külebi (2010) |
 | Mount Stromlo (MSO) 74-inch, SPOL | 2000 October – 2001 February | 2.4″ slit, fixed east–west | digitised from Vennes et al. (2003) |
@@ -52,17 +53,19 @@ cd comparison && python slopes.py && python epochs.py && python aat_plate.py
 2003). A flat line at 1 falls towards the red as a hot star does. The grey band covers 25 000–50 000 K. Right: the slope
 of each spectrum, in the order of the legends on the left.*
 
-The slope is *p* in F ∝ λ^*p*, measured over 4300–6700 Å, the range that all data cover. Black bodies between 25 000 and
+The slope is *p* in F ∝ λ^*p*, measured over 4300–6700 Å, the range that all data but CTIO cover. Black bodies between 25 000 and
 50 000 K have −3.4 to −3.7, and no black body, however hot, falls faster than −4. The star is not
 a black body, so the band is a guide, not a fit.
 
 | spectrum | slope |
 |---|---|
 | **Gaia DR3** | **−3.53** |
+| CTIO 1994, as published (4300–5980 Å; Gaia has −3.79 in this range) | **−3.71** |
 | FORS2 2024: no slit correction / seeing loss corrected / refraction corrected too | −3.84 / −4.02 / −2.84 |
 | Mount Stromlo 2000–01: low-field phase / opposite phase | −4.69 / −4.47 |
 | AAT 1996, as published | −4.56 |
 | AAT 1996, our reduction: aperture A / aperture B | −4.65 / −2.97 |
+| AAT 1994, as published | −3.05 |
 | AAT 1994, our reduction: aperture A / aperture B | −4.53 / −4.33 |
 
 **Why the slit spectra are wrong.** From the southern hemisphere's observatories this star (declination −85.5°) is always low in the sky.
@@ -77,6 +80,28 @@ For FORS2 the size of the correction is as uncertain as the slope itself, so FOR
 raw data; the same effect is likely there, but we have not shown it.
 
 **Use Gaia for the slope.** It has no slit, and it reproduces the tabulated flux ratio 3800/6800 Å of the standard star EG 21 within 5 %.
+Two older measurements support it:
+
+- *CTIO 1994.* Its flux agrees with Gaia's within 5 % everywhere between 4300 and 5950 Å, in absolute units and 20 years earlier.
+  The AAT flux published for October of the same year is 30 % lower than Gaia's from 4600 to 5800 Å and equal to it at 7000 Å.
+- *Photometry of 1994* (Barstow et al. 1995), which has no slit: B − V = −0.16 and V − R = 0.01 give a slope of about −3.1 ± 0.3
+  between 4400 and 6400 Å. The error is large because the star varies by ±0.1 mag and the filters were not observed at the same time. Slopes
+  of −4.5 are excluded.
+
+### Was this noticed before?
+
+In part. We read the papers that publish optical spectra of this star:
+
+- **Barstow et al. (1995)** say so directly. Their spectrum from the ESO NTT was 30–40 % too low, and its blue and red halves did not join,
+  "indicating that there is a problem with the flux calibration". They blamed the low altitude of the star. They also distrusted their SAAO spectrum, to a lesser
+  degree, and took the temperature from the ultraviolet instead.
+- **Ferrario et al. (1997)** call the spectrum "very steep, consistent with a high effective temperature". Their Fig. 9 shows the CTIO and AAT
+  spectra side by side with visibly different slopes; the text does not comment on it.
+- **Jordan & Burleigh (1999), Vennes et al. (2003) and Külebi (2010)** do not mention the slope. Their results rest on the lines, the polarization
+  and, for the temperature, mostly the ultraviolet, so a wrong optical slope did little harm.
+
+We found no paper that compares the slopes of the different data sets, or that points out that some are steeper than any black body. We searched the later
+literature by keyword only, so we may have missed one.
 
 ## Problem 2: the polarization level
 
