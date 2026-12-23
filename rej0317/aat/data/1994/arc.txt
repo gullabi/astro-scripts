@@ -1,0 +1,12 @@
+run 24 Ao: 33 lines, rms 0.39 A, wavelength at columns 100, 500, 900: 6880.2 5524.8 4181.2
+run 24 Ae: 35 lines, rms 0.66 A, wavelength at columns 100, 500, 900: 6880.0 5524.1 4180.5
+run 24 Bo: 34 lines, rms 0.42 A, wavelength at columns 100, 500, 900: 6880.2 5524.3 4181.1
+run 24 Be: 35 lines, rms 0.57 A, wavelength at columns 100, 500, 900: 6878.6 5523.5 4180.6
+run 65 Ao: 35 lines, rms 0.64 A, wavelength at columns 100, 500, 900: 6879.5 5523.8 4180.7
+run 65 Ae: 34 lines, rms 0.59 A, wavelength at columns 100, 500, 900: 6878.5 5523.3 4180.2
+run 65 Bo: 35 lines, rms 0.54 A, wavelength at columns 100, 500, 900: 6878.3 5523.5 4180.6
+run 65 Be: 35 lines, rms 0.56 A, wavelength at columns 100, 500, 900: 6878.2 5523.1 4180.1
+run 76 Ao: 35 lines, rms 0.54 A, wavelength at columns 100, 500, 900: 6878.8 5523.4 4180.3
+run 76 Ae: 35 lines, rms 0.58 A, wavelength at columns 100, 500, 900: 6878.3 5523.0 4179.9
+run 76 Bo: 35 lines, rms 0.53 A, wavelength at columns 100, 500, 900: 6878.2 5523.2 4180.2
+run 76 Be: 35 lines, rms 0.60 A, wavelength at columns 100, 500, 900: 6878.0 5522.6 4179.9

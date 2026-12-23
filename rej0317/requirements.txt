@@ -3,4 +3,6 @@ scipy
 astropy
 astroscrappy
 matplotlib
-gaiaxpy
+gaiaxpy>=3
+pymupdf
+pillow

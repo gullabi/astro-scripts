@@ -1,1 +1,6 @@
 __pycache__/
+# downloads and intermediate files
+rej0317/*/raw/
+rej0317/*/work/
+rej0317/*/std/
+rej0317/*/out19*/
