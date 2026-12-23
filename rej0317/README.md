@@ -1,26 +1,29 @@
-# RE J0317−853: two disagreements between data sets
+# RE J0317−853: disagreements between data sets
 
 RE J0317−853 (V CL Oct) is a hot, massive, strongly magnetic white dwarf that rotates every 725.7 s. Its field covers
 roughly 180–800 MG, so its optical spectrum has no simple Balmer lines, and the light is circularly polarized by up to
 about 20 %.
 
-We compared two sets of optical spectropolarimetry: one from the Anglo-Australian Telescope (AAT) in 1996 and one from
-FORS2 on the VLT in 2024. They disagree in two ways:
+We compared our reduction of VLT/FORS2 spectropolarimetry from 2024 with earlier optical data. There are two disagreements:
 
-1. **Flux slope.** The 1996 flux falls towards the red more steeply than FORS2, more steeply than the Gaia spectrum, and
-   more steeply than a Rayleigh–Jeans spectrum. We think the 1996 slope is instrumental, but we have not shown how.
-2. **Polarization level.** At the same rotational phases the circular polarization V/I is about 1.55 times larger in 2024
-   than in 1996. The curves have a similar shape. We do not know which level is right, or whether the star changed.
+1. **Flux slope.** The flux measured at the Anglo-Australian Telescope (AAT) in 1996 falls towards the red more steeply than
+   FORS2, more steeply than the Gaia spectrum, and more steeply than a Rayleigh–Jeans spectrum. We think the 1996 slope is
+   instrumental, but we have not shown how.
+2. **Polarization level.** Four epochs of circular polarization V/I (AAT 1994, AAT 1996, Mount Stromlo 2000–01, FORS2 2024)
+   show the same features at different levels, and the differences depend on wavelength. FORS2 agrees with Mount Stromlo in
+   the blue. The AAT agrees with Mount Stromlo in the red. FORS2 and the AAT agree nowhere: FORS2 is 1.4 to 1.7 times higher.
+   The evidence we have favours the FORS2 level.
 
 This page describes the evidence, what we have ruled out, and what is still open. The scripts behind the FORS2 and Gaia
-numbers are in [`scripts/`](scripts/). The 1996 spectra are not public and are not included; only numbers measured from
-them are given.
+numbers are in [`scripts/`](scripts/). The AAT 1996 data files are not public and are not included.
 
 ## The data
 
 | data | date | set-up | what matters here |
 |---|---|---|---|
-| AAT, RGO spectrograph | 1996 October 16–17 | 250B grating, 3350–7080 Å, ~7 Å resolution, ~1 min time resolution | the star never rises above airmass 1.71 at this site; described in Külebi (2010), Chapter 5 |
+| AAT, RGO spectrograph | 1996 October 16–17 | 250B grating, 3350–7080 Å, ~7 Å resolution, ~1 min time resolution | the star never rises above airmass 1.71 at this site; Jordan & Burleigh (1999); Külebi (2010), Chapter 5 |
+| AAT, RGO spectrograph | 1994 October | ~10 Å resolution; exposures of 628 s | each exposure covers 87 % of a rotation, so only the phase average is useful; Ferrario et al. (1997) |
+| Mount Stromlo (MSO) 74-inch, SPOL polarimeter | 2000 October – 2001 February | V/I at several phases | Vennes et al. (2003) |
 | VLT FORS2, grism 300V | 2024 October 31 | 28 × 45 s, 14 exposure pairs, 2.01″ slitlets, ~25 Å resolution | airmass 2.2, seeing 3.1–3.5″ in the spectra; ESO programme 114.27BU.001 |
 | VLT FORS2, grism 600B | 2024 October 30–31 | 16 × 45 s, 7 exposure pairs, ~10 Å resolution | airmass 2.2–2.3; same programme |
 | Gaia DR3 XP spectrum | mean of the mission's transits | 3360–10 200 Å, very low resolution | **no slit**, so no slit losses; an average over rotation |
@@ -28,9 +31,12 @@ them are given.
 An *exposure pair* is two consecutive exposures with the quarter-wave plate at 45° and 315°. V/I comes from the difference
 of the two, which cancels most instrumental polarization.
 
-Two white dwarfs serve as checks: EG 21, the flux standard (programme 60.A-9203(E), 2024 November 4), and
-LP 464-57 = WD 0004+122, a magnetic white dwarf with known circular polarization, observed in the same mode as
-RE J0317−853.
+The AAT 1994 and Mount Stromlo curves were digitised from the published figures. The AAT 1996 V/I comes from the figures of
+Külebi (2010).
+
+Three other white dwarfs serve as checks. EG 21 is the flux standard (programme 60.A-9203(E), 2024 November 4).
+LP 790-29 and LP 464-57 are magnetic white dwarfs with published circular polarization, observed with FORS2 in the same
+programme and mode as RE J0317−853.
 
 ## Discrepancy 1: the flux slope
 
@@ -85,73 +91,96 @@ Gaia spectrum of LP 464-57 is noisy there (signal-to-noise about 3), so this is 
 
 ## Discrepancy 2: the polarization level
 
-We averaged V/I in broad bands and compared each FORS2 exposure pair with the AAT V/I at the same rotational phases. The
-ratio *k* is FORS2 divided by AAT; *k* = 1 would mean agreement.
+![V/I of RE J0317-853 in four epochs, at the low-field phase and averaged over the rotation](figures/polarization_epochs.png)
 
-| band (Å) | *k*, grism 300V | *k*, grism 600B |
-|---|---|---|
-| 3750–4250 | 1.39 ± 0.01 | 1.48 ± 0.02 |
-| 4250–4750 | 1.43 ± 0.03 | 1.53 ± 0.06 |
-| 4750–5250 | 1.57 ± 0.02 | 1.70 ± 0.05 |
-| 5250–5650 | 1.57 ± 0.03 | 1.76 ± 0.06 |
-| 5650–5950 | 1.59 ± 0.02 | 1.96 ± 0.08 |
-| 5950–6250 | 1.60 ± 0.03 | 2.13 ± 0.09 |
-| 6250–6550 | 1.69 ± 0.04 | – |
-| **all** | **1.55 ± 0.02** | **1.80 ± 0.07** |
+*V/I in four epochs, smoothed to 25 Å. Left: the low-field phase, when the weaker-field side (about 185 MG) faces us and V/I is
+largest. AAT 1994 is missing there because its exposures were too long. Right: the average over the rotation.*
 
-The errors are the scatter between exposure pairs only. As an example, the exposure pair nearest the polarization maximum
-has a mean V/I over 5650–5800 Å of 22.3 % in FORS2; the AAT value at the same phases is 13.6 %.
+The epochs have no common ephemeris that is good enough over 30 years, so the left panel compares the maximum of each data
+set. Relative to Mount Stromlo (MSO) at the low-field phase:
 
-![FORS2 V/I near maximum and minimum, and the ratio to AAT per band](figures/polarization_level.png)
+| band (Å) | MSO V/I | AAT 1996 ÷ MSO | FORS2 ÷ MSO |
+|---|---|---|---|
+| 4300–4700 | 11.9 % | 0.63 | **1.01** |
+| 4850–5150 | 12.1 % | 0.66 | **1.06** |
+| 5300–5550 | 10.5 % | 0.76 | 1.23 |
+| 5600–5850 | 15.3 % | 0.82 | 1.31 |
+| 5950–6100 | 10.1 % | 0.82 | 1.46 |
+| 6150–6500 | 6.6 % | **0.94** | 1.57 |
 
-*Left: FORS2 V/I (300V) of the exposure pairs nearest the maximum and the minimum. Right: the ratio to the AAT V/I per band.*
+So Mount Stromlo sides with FORS2 in the blue and with the AAT in the red. The phase averages show the same pattern (FORS2 ÷
+MSO from 1.01 to 1.63, AAT 1996 ÷ MSO from 0.71 to 0.97). AAT 1994 and AAT 1996 agree with each other within about 10 %.
 
-**What the ratio looks like**
+### FORS2 against AAT 1996 in detail
 
-- One factor describes the 300V data well: after scaling, the remaining difference is 0.7 % in V/I (rms).
+For these two we can compare each FORS2 exposure pair with the AAT V/I at the same rotational phases. The ratio *k* is FORS2
+divided by AAT, from the 14 pairs of grism 300V; the errors are only the scatter between pairs.
+
+| band (Å) | 3750–4250 | 4250–4750 | 4750–5250 | 5250–5650 | 5650–5950 | 5950–6250 | 6250–6550 | all |
+|---|---|---|---|---|---|---|---|---|
+| *k* | 1.39 ± 0.01 | 1.43 ± 0.03 | 1.57 ± 0.02 | 1.57 ± 0.03 | 1.59 ± 0.02 | 1.60 ± 0.03 | 1.69 ± 0.04 | **1.55 ± 0.02** |
+
+- One factor describes the difference well at all phases: after scaling, 0.7 % in V/I (rms) remains.
 - A constant offset cannot replace the factor. Fitting both gives a factor of 1.67 ± 0.03 and an offset of −0.7 % in V/I.
-- The factor grows from blue to red in both grisms, so it is not a single number either.
-- The two grisms differ. Part of this is the sky subtraction. The ESO pipeline fits the sky over rows that contain
-  starlight, which makes |V/I| too large. We redid the 300V data with a clean sky, which lowered *k* from 1.68 to 1.55. We
-  have not redone 600B, so its *k* is probably too high.
+- The factor rises mildly from blue to red.
+- Grism 600B gives the same factor as 300V within 6 % up to 5650 Å, and 11 % more at 5650–5950 Å, when both are reduced in
+  the same way.
 
-**Checks on the FORS2 level**
+### Which level is right?
 
-- LP 464-57 was observed in the same mode. Our V/I agrees with that of Bagnulo & Landstreet (2027) from the same frames to
-  within about 10 % (0.76, 0.78 and 0.98 % in *b*, *v* and *R*, against their 0.76, 0.83 and 0.90 %).
-- Independent broad-band polarimetry of that star with another instrument (Berdyugin et al. 2024) gives similar values:
-  0.81–0.98, 0.68–0.79 and 1.18–1.27 % in slightly different bands. The star varies, so this is a rough check.
-- Errors of the wave plate with wavelength can only lower |V|, and by less than 1 %.
+**FORS2 is probably right.** LP 790-29 has about 10 % circular polarization. FORS2 observed it on the same night as
+RE J0317−853, with the same grism and mode. Our reduction agrees with three
+other red measurements (FORS1 is the twin of FORS2, so the first two weigh more):
 
-These checks support the FORS2 scale to roughly 10 %, not 50 %. They do not cover the high polarization of RE J0317−853.
-
-**What we have ruled out on the AAT side**
-
-- *Dilution by the companion.* It would have to supply 23–36 % of the light; the spectra allow about 4 ± 3 %.
-- *Smearing by rotation.* The AAT spectra are averaged over eighths of a rotation, which lowers the amplitude by only a few
-  per cent.
-
-**What is left**
-
-| explanation | for | against, or missing |
+| instrument | year | FORS2 2024 ÷ this |
 |---|---|---|
-| The AAT circular-polarization scale is too low by about 1.5 | one factor fits most of the difference; the AAT flux slope also looks wrong | we have no polarized standard from those nights; the factor changes with wavelength |
-| The star changed between 1996 and 2024 | nothing in the FORS2 checks excludes it | a similar curve with a different level would need an explanation; no measurement in between that we have compared |
-| The FORS2 scale is too high | the pipeline sky effect was real | that effect is only about 8 %; LP 464-57 agrees with others |
+| DIPol-UF, R′ band (Berdyugin et al. 2024) | 2022–24 | 1.010 ± 0.009 |
+| EFOSC2, R band (Beuermann & Reinsch 2002) | 2000 | 1.02 ± 0.03 |
+| FORS1 (Beuermann & Reinsch 2002) | 2000 | 1.02 ± 0.03 |
 
-**Are the two problems linked?** Not by simple added light. Unpolarized light added to the 1996 spectra would lower V/I. To
-make *k* grow towards the red, that light would have to be red, and it would then flatten the 1996 slope. The 1996
-slope is too steep, not too flat.
+LP 464-57, a weaker signal of about 1 %, agrees with the values of Bagnulo & Landstreet (2027) from the same frames within
+about 10 %. In the way V/I is measured here, errors of the wave plate can only lower |V/I|, not raise it (Bagnulo et al. 2009).
+What these stars do not test is what was special about RE J0317−853: high airmass, poor seeing, a wider slitlet and a companion
+7″ away. The one effect we did find, starlight in the pipeline's sky estimate, raised V/I by about 8 % and is corrected in the
+300V numbers above.
+
+**Mount Stromlo is probably low in the red.** Its polarimeter, SPOL, also observed LP 790-29 in 1994 (Schmidt et al. 1995).
+FORS2 divided by SPOL shows the same trend for both stars:
+
+| band (Å) | LP 790-29 | RE J0317−853 |
+|---|---|---|
+| 5300–5550 | 1.25 | 1.23 |
+| 5600–5850 | 1.30 | 1.31 |
+| 5950–6100 | 1.42 | 1.46 |
+| 6150–6500 | 1.52 | 1.57 |
+
+The two stars and the two telescopes differ; the polarimeter is the same. We do not know the mechanism, and LP 790-29 could
+have changed since 1994.
+
+**The AAT is then low by a factor of about 1.4–1.7 at every wavelength,** in 1994 and in 1996. The likeliest reason is its
+circular-polarization scale, but we have found no published calibration of it and no standard star from those nights.
+
+- *Dilution by unpolarized light* would also make the lines in the flux spectrum shallower by the same factor. They are at most
+  1.2 times shallower. The companion LB 9802 would have to supply 23–36 % of the light; the spectra allow about 4 ± 3 %.
+- *Smearing by rotation* lowers the AAT 1996 amplitude by only a few per cent.
+
+**Did the star change instead?** We cannot exclude it, but it would need a coincidence. V/I would have to grow by nearly the same
+factor at all phases between 1996 and 2000, while the flux features stayed at the same wavelengths (within 1–3 Å in the blue
+and about 5 Å in the red) and the V/I peak near 5700 Å did not move. Those positions depend on the magnetic field. It would
+also leave the red Mount Stromlo level unexplained.
+
+**Are the two problems linked?** Not by simple added light. Unpolarized red light in the 1996 spectra would lower V/I in the
+red, but it would also flatten the 1996 slope. The 1996 slope is too steep, not too flat.
 
 ## What would settle it
 
-- **For the AAT data:** the observing log, raw frames or standards of 1996 October 16–17. For the slope: slit angle, slit
+- **For the AAT data:** the observing log, raw frames or standards of October 1996 (or 1994). For the slope: slit angle, slit
   width, guiding and the flux standard. For the polarization: any star of known circular polarization, and how the
   polarization efficiency was calibrated.
-- **For the level of V/I:** another epoch with enough time resolution. Vennes et al. (2003) observed the star with a
-  different spectropolarimeter in 2000–2002; we have not compared the levels. The AAT spectra of 1994 (Ferrario et al.
-  1997) used exposures of about 10 minutes, almost a full rotation, so they cannot decide it.
-- **For FORS2:** an independent reduction of programme 114.27BU.001, and a clean-sky reduction of the 600B frames.
+- **For Mount Stromlo and SPOL:** a measured, not calculated, circular-polarization efficiency against wavelength, above all
+  redward of 5300 Å.
+- **For the star:** a new epoch of RE J0317−853, with a stable polarized white dwarf observed in the same night.
+- **For FORS2:** an independent reduction of the RE J0317−853 frames of programme 114.27BU.001.
 
 ## Conventions
 
@@ -183,8 +212,9 @@ These cause most of the confusion when data sets are compared:
 | `flux_slope.py` | flux-calibrates the 300V spectrum and measures the slope with each slit correction |
 | `gaia_xp.py`, `xp_check.py` | download the Gaia spectra; compare them with FORS2 |
 | `bbcp.py` | broad-band polarization, for comparison with published values |
-| `vi_scale.py` | the ratio *k* |
-| `make_figures.py` | the two figures |
+| `vi_scale.py` | the ratio *k* between FORS2 and AAT 1996 |
+| `epochs.py` | the comparison of the four epochs, and its figure |
+| `slope_figure.py` | the flux-slope figure |
 
 ### Running them
 
@@ -230,26 +260,30 @@ python $S/xp_check.py ../xp ../raw_eg21/files . ../red_300V_7100/reduced/*/*_ave
 python $S/vi_scale.py REF ../masked/reduced/*/pairs ../red_300V/reduced/*/frames/frames.txt -o k_300V.json
 ```
 
-`vi_scale.py` needs a second set of V/I spectra spread over one rotation. We used the AAT data, which are not here, so the
-values of *k* cannot be reproduced from this repository alone. The FORS2 and Gaia values can.
+`vi_scale.py` and `epochs.py` need the earlier V/I data, which are not here: the AAT 1996 spectra, and curves digitised from
+Ferrario et al. (1997) and Vennes et al. (2003). The FORS2 and Gaia values can be reproduced from this repository alone. The
+scripts for the LP 790-29 check are not included yet.
 
-These scripts are cleaned copies of our working ones. After cleaning we reran `flux_slope.py`, `xp_check.py`, `vi_scale.py`
-and `make_figures.py` on our reduced data, and the first two gave the same numbers as before. We also tested `eso_fetch.py`
+These scripts are cleaned copies of our working ones. After cleaning we reran `flux_slope.py`, `xp_check.py`, `vi_scale.py`,
+`epochs.py` and `slope_figure.py` on our reduced data, and the first two gave the same numbers as before. We also tested `eso_fetch.py`
 on the acquisition images. The other scripts were not rerun from this copy; in them only paths, comments and an unused
 option changed.
 
 ## References
 
-- Bagnulo, S. et al. 2009, PASP 121, 993: circular polarimetry with FORS
 - Bagnulo, S. & Landstreet, J. D. 2027, MNRAS 554, stag2129 ([arXiv:2611.06548](https://arxiv.org/abs/2611.06548)): FORS2 polarization of LP 464-57
+- Bagnulo, S. et al. 2009, PASP 121, 993: circular polarimetry with FORS
 - Barstow, M. A. et al. 1995, MNRAS 277, 971: discovery of RE J0317−853
 - Berdyugin, A. V. et al. 2024, A&A 690, A10 ([arXiv:2408.03614](https://arxiv.org/abs/2408.03614)): broad-band polarimetry of white dwarfs
+- Beuermann, K. & Reinsch, K. 2002, A&A 381, 487: polarimetry of LP 790-29
 - Ferrario, L. et al. 1997, MNRAS 292, 205: AAT spectropolarimetry of 1994
 - Filippenko, A. V. 1982, PASP 94, 715: differential refraction
 - Hamuy, M. et al. 1992, PASP 104, 533: spectrophotometric standards
+- Jordan, S. & Burleigh, M. R. 1999, ASP Conf. Ser. 169, 235: the 1996 AAT spectropolarimetry
 - Külebi, B. 2010, PhD thesis (ADS 2010PhDT.......553K): the 1996 AAT data
 - Külebi, B. et al. 2010, A&A 524, A36: parallax and mass of RE J0317−853
-- Vennes, S. et al. 2003, ApJ 593, 1040: spectropolarimetry of 2000–2002
+- Schmidt, G. D. et al. 1995, ApJ 443, 274: SPOL spectropolarimetry of LP 790-29
+- Vennes, S. et al. 2003, ApJ 593, 1040: Mount Stromlo spectropolarimetry of 2000–01
 
 Based on observations collected at the European Southern Observatory under programmes 114.27BU.001 and 60.A-9203(E). This
 work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by
