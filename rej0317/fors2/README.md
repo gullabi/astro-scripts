@@ -4,6 +4,9 @@ RE J0317−853 was observed with FORS2 on 2024 October 31 (programme 114.27BU.00
 into two beams: 28 exposures of 45 s with grism 300V, with the plate at 45° and 315° in turn. Two exposures with
 opposite angles make a pair; there are 14 pairs.
 
+The observations belong to the programme of Schreiber, Bagnulo, Parsons, Landstreet and van Roestel (114.27BU.001, "The origin of white dwarf
+magnetic fields"). They are public in the ESO archive. The reduction here is ours, and they are not responsible for it.
+
 ## What you need
 
 - Python with the packages of [`../requirements.txt`](../requirements.txt).

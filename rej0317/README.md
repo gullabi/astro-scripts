@@ -20,6 +20,9 @@ Our present view: the FORS2 polarization is probably right and its flux slope is
 
 *Left: V/I in 10 Å bins; it changes as the star rotates. Right: the FORS2 flux divided by the Gaia flux, for each step of the slit correction.*
 
+The observations belong to the programme of Schreiber, Bagnulo, Parsons, Landstreet and van Roestel (114.27BU.001, "The origin of white dwarf
+magnetic fields"). They are public in the ESO archive. The reduction here is ours, and they are not responsible for it.
+
 The data are 28 exposures of 45 s with grism 300V and a 2″ slit, with the quarter-wave plate at 45° and 315° in turn: 14 pairs. The airmass was 2.2 and the
 seeing in the spectra 3.1–3.5″. The steps are:
 
