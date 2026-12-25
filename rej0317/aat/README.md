@@ -27,6 +27,8 @@ python reduce.py 1996 raw/aat1996 out1996
 # 4. V/I, wave-plate test, flux, slopes
 python spectra.py 1994 out1994 std/lds749b_stisnic_008.fits
 python spectra.py 1996 out1996 std/feige110_stisnic_008.fits
+# 5. does the slit change V/I?
+python aperture_test.py out1996
 ```
 
 The archive's search page lists only the arcs and the flat field of 1996. The spectra themselves are there, but have to be requested by run
@@ -67,6 +69,10 @@ What could mislead it: the test assumes that the plate is a perfect quarter-wave
 would not see it. The 0° exposures of 1996 have no partner at 90°, so the transmission of the beams is taken from the other runs; leaving
 it free gives the same ratio (1.25 ± 0.06). Without any sky subtraction the ratio falls to 1.08–1.12, so it depends on the sky being right.
 
+**Apertures A and B (1996).** `aperture_test.py` compares V/I in the two apertures. The flux colour changes by a factor of 2.5 between them, but V/I
+agrees: B ÷ A = 1.005 ± 0.010, the mean of seven bands of 400 Å. So the light lost at the slit does not change V/I. In one broad band, 4000–6500 Å, the ratio is
+1.055 ± 0.017, because the colour changes the weight of each wavelength.
+
 **Flux.** Counts are corrected for atmospheric extinction and divided by the response from the standard star. Light lost at the slit is
 **not** corrected, and it dominates: see the slopes per run in `slopes.tsv`. Do not use these fluxes for the slope of the star. Our 1994
 slope (−4.3 to −4.5) also differs from the published one (−3.05); we do not know which steps cause this.
@@ -78,6 +84,7 @@ slope (−4.3 to −4.5) also differs from the published one (−3.05); we do no
 | `vi_average.dat` | V/I averaged over the rotation, with errors |
 | `vi_phase0.dat` … `7` (1996) | V/I in phase bins centred on *n*/8 of the Gaia ephemeris; subtract 0.10 to line up with FORS2 |
 | `plate_test.json` | the wave-plate test, for the whole range and (1996) in four bands |
+| `aperture_test.tsv` (1996) | V/I and counts in aperture B ÷ A, per band |
 | `signal_4000_6500.dat` (1996) | signal of every exposure, for the figure |
 | `flux_apertureA.dat`, `B` | mean flux per aperture |
 | `slopes.tsv` | slope of every run |

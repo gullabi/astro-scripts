@@ -1,40 +1,65 @@
-# RE J0317−853: the data sets disagree
+# RE J0317−853 with FORS2: does this reduction make sense?
 
 RE J0317−853 (V CL Oct) is a hot, massive, strongly magnetic white dwarf that rotates every 725.7 s (Barstow et al. 1995). Its field covers
 roughly 180–800 MG, so its optical spectrum has no simple Balmer lines, and the light is circularly polarized by up to
 about 20 %.
 
-Its optical data sets disagree in two ways:
+We reduced the VLT/FORS2 spectropolarimetry of 2024 October 31 from the raw frames in the ESO archive. **We would like to know whether the reduction makes
+sense**, because the result disagrees with the other observations of this star:
 
-1. **Flux slope.** The spectra taken through a slit have very different slopes, and most are impossible for a hot star. The
-   Gaia spectrum, taken without a slit, has the slope of a hot star. One slit spectrum, from CTIO in 1994, agrees with it.
-2. **Polarization level.** Four epochs of circular polarization V/I show the same features at different levels. FORS2 (2024)
-   agrees with Mount Stromlo (2000–01) in the blue; the Anglo-Australian Telescope (AAT, 1994 and 1996) agrees with Mount Stromlo
-   in the red; FORS2 is higher than the AAT everywhere.
-
-We went back to the raw frames of the AAT and FORS2. The main new result is about the AAT: **its wave plate was probably set at the wrong
-angle**, in both years. This lowers V/I by the same factor at all wavelengths, and it explains most or all of the difference from FORS2.
-
-## Where everything is
-
-| folder | data | contents |
+| | FORS2 2024 | the others |
 |---|---|---|
-| [`aat/`](aat/) | AAT 1994 October 10 and 1996 October 16 | download of the raw frames, reduction, wave-plate test |
-| [`fors2/`](fors2/) | VLT/FORS2 2024 October 31 | download, reduction with the ESO pipeline, clean-sky extraction, flux calibration, check with LP 790-29 |
-| [`gaia/`](gaia/) | Gaia DR3 | download of the calibrated spectra |
-| [`published/`](published/) | Mount Stromlo 2000–01, CTIO 1994, and the published AAT and LP 790-29 results | values read from the figures of the papers |
-| [`comparison/`](comparison/) | all of the above | the comparisons and the figures of this page |
+| **Flux slope** *p* (F ∝ λ^*p*, 4300–6700 Å) | −2.8 to −4.0, depending on the slit correction | Gaia −3.5; CTIO −3.7; Mount Stromlo −4.5 to −4.7; AAT −3.0 to −4.7 |
+| **Circular polarization** V/I | mean 7.6 % (4300–5700 Å); 2 to 13 % during the rotation | FORS2 is 1.38 times the AAT of 1996 at all wavelengths; it equals Mount Stromlo in the blue and is 1.6 times higher at 6300 Å |
 
-Each folder has a README that says where the data come from, how to run the scripts, which corrections are made and what is
-known to be wrong. The reduced spectra are in the `data/` subfolders. Raw frames and papers are not copied here; the READMEs say how
-to get them. With the reduced data included, the figures can be redrawn without any download:
+Our present view: the FORS2 polarization is probably right and its flux slope is not usable. Both need a second pair of eyes.
 
-```sh
-pip install -r requirements.txt
-cd comparison && python slopes.py && python epochs.py && python aat_plate.py
-```
+## The FORS2 reduction
 
-## The data
+![FORS2 V/I, and FORS2 flux divided by the Gaia flux](figures/fors2_result.png)
+
+*Left: V/I in 10 Å bins; it changes as the star rotates. Right: the FORS2 flux divided by the Gaia flux, for each step of the slit correction.*
+
+The data are 28 exposures of 45 s with grism 300V and a 2″ slit, with the quarter-wave plate at 45° and 315° in turn: 14 pairs. The airmass was 2.2 and the
+seeing in the spectra 3.1–3.5″. The steps are:
+
+1. **Basic reduction:** cosmic rays (L.A.Cosmic), then the ESO FORS pipeline 5.8.8 for bias, flat field and wavelengths.
+2. **Extraction, our own (for V/I):** ±20 pixels around the star, with the sky taken only from pixels at least 7″ away. The flux still uses the
+   pipeline's extraction.
+3. **V/I:** half the difference of the beam ratio between the two plate positions, for each pair. The sign is IAU, opposite to the ESO pipeline.
+4. **Flux:** response from the standard star EG 21, observed four nights later through a 5″ slit, then corrections for seeing and refraction at the slit.
+
+Scripts, commands and reduced data: [`fors2/`](fors2/).
+
+### What we would like checked
+
+1. **Sky.** The pipeline takes the sky from the whole slit. In this seeing that includes light of the star, and it raises V/I by about 6 %. Is our cleaner sky the
+   right remedy?
+2. **Scale of V/I.** No circular-polarization standard was observed that night, and we do not correct the known imperfection of the wave plate with wavelength. We
+   rely on the white dwarf LP 790-29 instead (below). Is that enough?
+3. **Flux.** The slit was about 79° from the vertical, so refraction moved red light out of it. Our correction for this overshoots: the slope goes from
+   −4.0 to −2.8. Is there a better way, or should the flux be given up?
+4. **Anything we missed** in how the pipeline was used. An independent reduction of programme 114.27BU.001 would be the best test.
+
+### What supports the polarization
+
+LP 790-29 is a white dwarf with about 10 % circular polarization. FORS2 observed it on the same night with the same set-up:
+
+| instrument | year | FORS2 2024 ÷ this |
+|---|---|---|
+| DIPol-UF, R′ band (Berdyugin et al. 2024) | 2022–24 | 1.010 ± 0.005 |
+| EFOSC2, R band (Beuermann & Reinsch 2002) | 2000 | 1.02 ± 0.03 |
+| FORS1 (Beuermann & Reinsch 2002) | 2000 | 1.02 ± 0.03 |
+
+The errors are those of the measurements; they do not include the uncertainty of our averaging over each band. A third star, LP 464-57, with only
+about 1 % polarization, agrees with Bagnulo & Landstreet (2027) within about 10 %. Errors of the wave plate can only lower |V/I|, not raise it (Bagnulo et al. 2009).
+
+What this does not test is what was special about RE J0317−853 that night: high airmass, poor seeing and a companion 7″ away.
+
+## The other observations
+
+FORS2 is one of six data sets. We also went back to the raw frames of the AAT. The main result there: **its wave plate was probably set at the wrong
+angle**, in both years. This lowers V/I by the same factor at all wavelengths, and it explains most or all of the difference from FORS2.
 
 | data | date | set-up | what matters here |
 |---|---|---|---|
@@ -45,7 +70,7 @@ cd comparison && python slopes.py && python epochs.py && python aat_plate.py
 | VLT FORS2, grism 300V | 2024 October 31 | 28 × 45 s, 14 exposure pairs, 2″ slit | airmass 2.2, seeing 3.1–3.5″ in the spectra |
 | Gaia DR3 XP spectrum | mean of the mission's transits | 3360–10 200 Å, very low resolution | **no slit**; an average over the rotation |
 
-## Problem 1: the flux slope
+## Discrepancy 1: the flux slope
 
 ![Every data set divided by the same black body, and the slope of each](figures/flux_slopes.png)
 
@@ -103,7 +128,11 @@ In part. We read the papers that publish optical spectra of this star:
 We found no paper that compares the slopes of the different data sets, or that points out that some are steeper than any black body. We searched the later
 literature by keyword only, so we may have missed one.
 
-## Problem 2: the polarization level
+## Discrepancy 2: the polarization level
+
+The slope problem does not cause this one. V/I is a ratio of two beams through the same slit, so light lost at the slit cancels. The AAT 1996 data
+confirm it: between apertures A and B the colour of the flux changes by a factor of 2.5, but V/I stays the same (B ÷ A = 1.005 ± 0.010, the mean of seven
+bands from 3800 to 6600 Å; [`aat/aperture_test.py`](aat/aperture_test.py)).
 
 ![V/I in four epochs, at the low-field phase and averaged over the rotation](figures/polarization_epochs.png)
 
@@ -152,22 +181,6 @@ becomes a large one in the factor. It also assumes that only the angle was wrong
 the light; it would then also make the lines in the flux spectrum shallower, and they are not shallow enough. Rotation during the
 exposures lowers the 1996 values by only a few per cent.
 
-### FORS2: probably right
-
-LP 790-29 is a white dwarf with about 10 % circular polarization. FORS2 observed it on the same night with the same set-up:
-
-| instrument | year | FORS2 2024 ÷ this |
-|---|---|---|
-| DIPol-UF, R′ band (Berdyugin et al. 2024) | 2022–24 | 1.010 ± 0.005 |
-| EFOSC2, R band (Beuermann & Reinsch 2002) | 2000 | 1.02 ± 0.03 |
-| FORS1 (Beuermann & Reinsch 2002) | 2000 | 1.02 ± 0.03 |
-
-The errors are those of the measurements; they do not include the uncertainty of our averaging over each band. A third star, LP 464-57, with only
-about 1 % polarization, agrees with Bagnulo & Landstreet (2027) within about 10 %. Errors of the wave plate can only lower |V/I|, not raise it (Bagnulo et al. 2009).
-
- What this does not test is what was special about RE J0317−853 that night: high airmass, poor
-seeing and a companion 7″ away. The one effect we found, starlight in the pipeline's sky estimate, is corrected here.
-
 ### Mount Stromlo: probably low in the red
 
 Its polarimeter, SPOL, also observed LP 790-29, in 1994 (Schmidt et al. 1995). FORS2 divided by SPOL shows the same trend for both stars:
@@ -187,13 +200,31 @@ Stromlo in the red would then be a coincidence of two errors.
 We cannot exclude it, but nothing asks for it. After one constant factor, the 1996 and 2024 spectra agree in every feature, at
 every phase.
 
-## What is still open
+## What else would help
 
 - **AAT:** a polarization standard, or a note on how the zero of the wave plate was set in 1994–96. Who observed may
   remember: J. Bailey, L. Ferrario and D. Wickramasinghe (1994); M. Burleigh, S. Jordan and P. Rainger (1996).
 - **SPOL:** a measured circular-polarization efficiency against wavelength, above all redward of 5300 Å.
-- **FORS2:** an independent reduction of programme 114.27BU.001.
 - **Slope:** a spectrum through a wide slit (5″ or more) at the parallactic angle, with a standard at the same airmass.
+
+## Where everything is
+
+| folder | data | contents |
+|---|---|---|
+| [`aat/`](aat/) | AAT 1994 October 10 and 1996 October 16 | download of the raw frames, reduction, wave-plate test |
+| [`fors2/`](fors2/) | VLT/FORS2 2024 October 31 | download, reduction with the ESO pipeline, clean-sky extraction, flux calibration, check with LP 790-29 |
+| [`gaia/`](gaia/) | Gaia DR3 | download of the calibrated spectra |
+| [`published/`](published/) | Mount Stromlo 2000–01, CTIO 1994, and the published AAT and LP 790-29 results | values read from the figures of the papers |
+| [`comparison/`](comparison/) | all of the above | the comparisons and the figures of this page |
+
+Each folder has a README that says where the data come from, how to run the scripts, which corrections are made and what is
+known to be wrong. The reduced spectra are in the `data/` subfolders. Raw frames and papers are not copied here; the READMEs say how
+to get them. With the reduced data included, the figures can be redrawn without any download:
+
+```sh
+pip install -r requirements.txt
+cd comparison && python fors2_result.py && python slopes.py && python epochs.py && python aat_plate.py
+```
 
 ## Conventions
 
